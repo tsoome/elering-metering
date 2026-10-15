@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elering Estfeedi API võti",
+        "description": "Loo [Estfeedi portaalis]({url}) menüüs Konto seaded → API võtmed API võti ning sisesta selle kliendi ID ja salasõna.",
+        "data": {
+          "client_id": "Kliendi ID",
+          "client_secret": "Kliendi salasõna",
+          "backfill_days": "Imporditav ajalugu"
+        },
+        "data_description": {
+          "client_id": "Estfeedi API võtme kliendi ID.",
+          "client_secret": "Estfeedi API võtme salasõna.",
+          "backfill_days": "Mitme päeva tunniandmed esmasel seadistamisel pikaajalisse statistikasse importida."
+        }
+      },
+      "metering_points": {
+        "title": "Mõõtepunktid",
+        "description": "Vali lisatavad mõõtepunktid.",
+        "data": {
+          "metering_points": "Mõõtepunktid"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autendi uuesti",
+        "description": "Estfeedi API võti lükati tagasi. Sisesta kehtiv kliendi ID ja salasõna.",
+        "data": {
+          "client_id": "Kliendi ID",
+          "client_secret": "Kliendi salasõna"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Vale kliendi ID või salasõna.",
+      "cannot_connect": "Eleringiga ühendumine ebaõnnestus.",
+      "no_metering_points": "API võtmel puudub ligipääs mõõtepunktidele.",
+      "no_metering_points_selected": "Vali vähemalt üks mõõtepunkt.",
+      "unknown": "Ootamatu viga."
+    },
+    "abort": {
+      "already_configured": "See API võti on juba seadistatud.",
+      "reauth_successful": "Uuesti autentimine õnnestus."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_reading": {
+        "name": "Viimane näit"
+      },
+      "consumption_last_day": {
+        "name": "Tarbimine eelmine päev",
+        "state_attributes": {
+          "date": {
+            "name": "kuupäev"
+          }
+        }
+      },
+      "consumption_this_month": {
+        "name": "Tarbimine see kuu"
+      },
+      "production_last_day": {
+        "name": "Tootmine eelmine päev",
+        "state_attributes": {
+          "date": {
+            "name": "kuupäev"
+          }
+        }
+      },
+      "production_this_month": {
+        "name": "Tootmine see kuu"
+      },
+      "consumption_volume_last_day": {
+        "name": "Tarbimise maht eelmine päev",
+        "state_attributes": {
+          "date": {
+            "name": "kuupäev"
+          }
+        }
+      },
+      "consumption_volume_this_month": {
+        "name": "Tarbimise maht see kuu"
+      },
+      "production_volume_last_day": {
+        "name": "Tootmise maht eelmine päev",
+        "state_attributes": {
+          "date": {
+            "name": "kuupäev"
+          }
+        }
+      },
+      "production_volume_this_month": {
+        "name": "Tootmise maht see kuu"
+      }
+    }
+  }
+}

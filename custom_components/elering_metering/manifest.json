@@ -1,0 +1,13 @@
+{
+  "domain": "elering_metering",
+  "name": "Elering metering",
+  "codeowners": ["@tsoome"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/tsoome/elering-metering",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tsoome/elering-metering/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

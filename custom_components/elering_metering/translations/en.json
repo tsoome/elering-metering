@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Elering Estfeed API key",
+        "description": "Create an API key in the [Estfeed portal]({url}) under Account settings → API keys and enter its client ID and secret.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret",
+          "backfill_days": "History to import"
+        },
+        "data_description": {
+          "client_id": "Client ID of the Estfeed API key.",
+          "client_secret": "Secret of the Estfeed API key.",
+          "backfill_days": "How many days of hourly history to import into long-term statistics on first setup."
+        }
+      },
+      "metering_points": {
+        "title": "Metering points",
+        "description": "Select the metering points to add.",
+        "data": {
+          "metering_points": "Metering points"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The Estfeed API key was rejected. Enter a valid client ID and secret.",
+        "data": {
+          "client_id": "Client ID",
+          "client_secret": "Client secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid client ID or secret.",
+      "cannot_connect": "Failed to connect to Elering.",
+      "no_metering_points": "The API key has no access to any metering points.",
+      "no_metering_points_selected": "Select at least one metering point.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This API key is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_reading": {
+        "name": "Latest reading"
+      },
+      "consumption_last_day": {
+        "name": "Consumption last day",
+        "state_attributes": {
+          "date": {
+            "name": "date"
+          }
+        }
+      },
+      "consumption_this_month": {
+        "name": "Consumption this month"
+      },
+      "production_last_day": {
+        "name": "Production last day",
+        "state_attributes": {
+          "date": {
+            "name": "date"
+          }
+        }
+      },
+      "production_this_month": {
+        "name": "Production this month"
+      },
+      "consumption_volume_last_day": {
+        "name": "Consumption volume last day",
+        "state_attributes": {
+          "date": {
+            "name": "date"
+          }
+        }
+      },
+      "consumption_volume_this_month": {
+        "name": "Consumption volume this month"
+      },
+      "production_volume_last_day": {
+        "name": "Production volume last day",
+        "state_attributes": {
+          "date": {
+            "name": "date"
+          }
+        }
+      },
+      "production_volume_this_month": {
+        "name": "Production volume this month"
+      }
+    }
+  }
+}
