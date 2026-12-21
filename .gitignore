@@ -7,3 +7,5 @@ venv/
 
 # Home Assistant diagnostics downloads (may contain identifiers)
 config_entry-*.json
+.ruff_cache/
+.DS_Store

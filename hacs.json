@@ -1,5 +1,5 @@
 {
   "name": "Elering metering",
-  "homeassistant": "2025.10.0",
-  "render_readme": true
+  "country": "EE",
+  "homeassistant": "2026.12.0"
 }

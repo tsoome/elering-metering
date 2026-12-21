@@ -22,7 +22,7 @@ from homeassistant.helpers.selector import (
     TextSelectorType,
 )
 from homeassistant.util import dt as dt_util
-import voluptuous as vol
+import probatio
 
 from .api import EleringAuthError, EleringClient, EleringError, MeteringPoint
 from .const import (
@@ -40,10 +40,10 @@ _LOGGER = logging.getLogger(__name__)
 
 PORTAL_URL = "https://estfeed.elering.ee/account-settings/efkp-api-guide"
 
-CREDENTIALS_SCHEMA = vol.Schema(
+CREDENTIALS_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_CLIENT_ID): TextSelector(),
-        vol.Required(CONF_CLIENT_SECRET): TextSelector(
+        probatio.Required(CONF_CLIENT_ID): TextSelector(),
+        probatio.Required(CONF_CLIENT_SECRET): TextSelector(
             TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
     }
@@ -51,7 +51,9 @@ CREDENTIALS_SCHEMA = vol.Schema(
 
 USER_SCHEMA = CREDENTIALS_SCHEMA.extend(
     {
-        vol.Required(CONF_BACKFILL_DAYS, default=DEFAULT_BACKFILL_DAYS): NumberSelector(
+        probatio.Required(
+            CONF_BACKFILL_DAYS, default=DEFAULT_BACKFILL_DAYS
+        ): NumberSelector(
             NumberSelectorConfig(
                 min=1,
                 max=MAX_BACKFILL_DAYS,
@@ -161,9 +163,9 @@ class EleringMeteringConfigFlow(ConfigFlow, domain=DOMAIN):
             )
             for p in self._points
         ]
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Required(
+                probatio.Required(
                     CONF_METERING_POINTS, default=[p.eic for p in self._points]
                 ): SelectSelector(
                     SelectSelectorConfig(
