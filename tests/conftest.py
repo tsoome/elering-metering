@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 from homeassistant.components.recorder import Recorder
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import (
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import (
     AiohttpClientMocker,
     AiohttpClientMockResponse,
 )
@@ -38,10 +38,8 @@ METERING_POINTS_URL = f"{API_BASE_URL}/api/public/v1/metering-point-eics"
 
 
 @pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(
-    recorder_mock: Recorder, enable_custom_integrations: None
-) -> None:
-    """Enable custom integrations; the recorder is a dependency so set it up first."""
+def auto_recorder(recorder_mock: Recorder) -> None:
+    """Set up the recorder, which the integration depends on."""
 
 
 @pytest.fixture(autouse=True)

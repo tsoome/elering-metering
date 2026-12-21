@@ -1,5 +1,8 @@
 # Elering metering for Home Assistant
 
+[![HACS custom repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![Validate](https://github.com/tsoome/elering-metering/actions/workflows/validate.yml/badge.svg)](https://github.com/tsoome/elering-metering/actions/workflows/validate.yml)
+
 Custom integration that imports electricity and natural gas metering data from
 the Elering [Estfeed](https://estfeed.elering.ee/) data hub into Home Assistant.
 
@@ -21,7 +24,11 @@ It uses the public metering data API
 
 ## Installation
 
+Requires Home Assistant 2026.12 or newer.
+
 ### HACS
+
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tsoome&repository=elering-metering&category=integration)
 
 Add this repository as a custom repository (type *Integration*) in HACS,
 install **Elering metering** and restart Home Assistant.
@@ -32,6 +39,8 @@ Copy `custom_components/elering_metering` into the `custom_components`
 directory of your Home Assistant configuration and restart Home Assistant.
 
 ## Configuration
+
+[![Add the integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=elering_metering)
 
 1. Log in to the [Estfeed portal](https://estfeed.elering.ee/) and create an
    API key under **Account settings → API keys**. Note its client ID and
@@ -97,11 +106,30 @@ underscores, for example `38zee_00000001_a`. The statistics are named
   python3 scripts/elering_debug.py --days 2 --raw    # raw JSON response
   ```
 
+## Removal
+
+Remove the integration under **Settings → Devices & services**, then remove it
+in HACS (or delete `custom_components/elering_metering`) and restart Home
+Assistant. Imported statistics are kept; delete them on the *Statistics* tab of
+the developer tools if they are no longer needed.
+
 ## Development
+
+Requires Python 3.14.
 
 ```sh
 python3 -m venv venv
-venv/bin/pip install -r requirements_test.txt ruff
+venv/bin/pip install -r requirements_test.txt
 venv/bin/pytest
 venv/bin/ruff check . && venv/bin/ruff format --check .
 ```
+
+## Disclaimer
+
+This is an unofficial, community project. It is not affiliated with or endorsed
+by Elering AS. The Elering name and logo belong to their owner and are used only
+to identify the service.
+
+## License
+
+[MIT](LICENSE)
