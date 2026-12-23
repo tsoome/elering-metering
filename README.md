@@ -19,6 +19,8 @@ It uses the public metering data API
   - consumption / production of the last complete day (with a `date` attribute)
   - consumption / production this month
   - time of the latest available reading
+- Optional hourly electricity cost statistics, from Nord Pool prices plus your
+  own fees.
 - Electricity (kWh) and natural gas (m³ and kWh) metering points.
 - Re-authentication when the API key is revoked or expires.
 
@@ -60,12 +62,73 @@ In **Settings → Dashboards → Energy** choose:
 | Energy dashboard field | Statistic |
 | --- | --- |
 | Grid consumption | `elering_metering:<eic>_consumption` |
+| Grid consumption → *entity tracking the total costs* | `elering_metering:<eic>_cost` (if enabled, see below) |
 | Return to grid | `elering_metering:<eic>_production` |
 | Gas consumption | `elering_metering:<eic>_consumption_volume` (m³) or `elering_metering:<eic>_consumption` (kWh) |
 
 `<eic>` is the metering point EIC in lower case with dashes replaced by
 underscores, for example `38zee_00000001_a`. The statistics are named
 "`<EIC>` consumption" etc. in the picker.
+
+### Electricity costs
+
+Home Assistant cannot apply a price entity or fixed price to external
+statistics, so the integration can calculate the costs itself. Enable it with
+**Configure** on the integration page and enter your fees, all without VAT:
+
+    (Nord Pool price + margin + network fee + other fees) × (1 + VAT)
+
+| Option | Unit | What to enter |
+| --- | --- | --- |
+| Seller's margin | c/kWh | The seller's margin on the exchange price (*marginaal*) |
+| Network fee, day rate | c/kWh | *Elektri edastamine, päev* |
+| Network fee, night rate | c/kWh | *Elektri edastamine, öö*; the day rate again if the package has a single rate |
+| Other fees | c/kWh | Sum of all other per-kWh fees: *taastuvenergia tasu*, *varustuskindluse tasu*, *elektriaktsiis*, *tasakaalustamisvõimsuse kulu* |
+| Fixed monthly fee | € per month | Sum of the monthly fees (*kuutasu*) of the network operator and the seller |
+| VAT | % | *Käibemaks* |
+
+Take the values from your network and electricity bills and mind the units:
+
+- Per-kWh fees are in **cents**, while bills often use euros. Multiply €/kWh by
+  100 (0.0369 €/kWh is `3.69`) and divide €/MWh by 10 (5 €/MWh is `0.5`).
+- Bills list fees without VAT, but sellers often advertise the margin with VAT.
+  Divide such prices by 1 + VAT: 0.5 c/kWh with 24% VAT is `0.4032`.
+- The margin may not be on a separate line of the bill but included in the
+  energy cost.
+
+For example, with these fees on the bills (November 2026, Võrk 4 package):
+
+| Fee | On the bill | Option |
+| --- | --- | --- |
+| Transmission, day | 0.0369 €/kWh | Network fee, day rate: `3.69` |
+| Transmission, night | 0.021 €/kWh | Network fee, night rate: `2.1` |
+| Renewable energy fee | 0.0084 €/kWh | Other fees: 0.84 + 0.758 + 0.21 + 0.373 = `2.181` |
+| Security of supply fee | 0.00758 €/kWh | |
+| Electricity excise | 0.0021 €/kWh | |
+| Balancing capacity cost | 0.00373 €/kWh | |
+| Monthly fees, network and seller | 31.01 € and 1.653 € | Fixed monthly fee: `32.663` |
+
+To check the values, compare the cost of a full month with the total of both
+bills. They should agree to within a few cents.
+
+How the costs are calculated:
+
+- Prices are those of the Estonian price area from Elering's
+  [public API](https://dashboard.elering.ee/assets/api-doc.html). Quarter-hour
+  readings are multiplied by the price of the same quarter-hour.
+- The monthly fee is spread evenly over the hours of the month, and is added for
+  each electricity metering point.
+- The network day rate applies Monday to Friday 7:00–22:00 except public
+  holidays, the night rate at all other times.
+- Compensation for production is not included.
+- Costs are in euros; set Home Assistant's currency to EUR.
+- When first enabled, costs are calculated for the configured days of history
+  using the current fees and VAT. Later changes apply to new hours and the last
+  48 imported hours, so update the fees when they change.
+- To recalculate everything, for example after correcting a mistake, delete all
+  data of the cost statistic (not the consumption) on the *Statistics* tab of
+  the developer tools and reload the integration. If only a part is deleted, it
+  is not filled in again.
 
 ## How it works
 

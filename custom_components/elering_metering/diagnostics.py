@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
 from .const import CONF_CLIENT_ID, CONF_CLIENT_SECRET, MAX_BACKFILL_DAYS
-from .coordinator import QUANTITIES, EleringConfigEntry, statistic_id
+from .coordinator import COST, QUANTITIES, EleringConfigEntry, statistic_id
 
 # The unique ID is the client ID.
 TO_REDACT = {CONF_CLIENT_ID, CONF_CLIENT_SECRET, "unique_id"}
@@ -49,7 +49,7 @@ async def _async_statistics_summary(
     hass: HomeAssistant, eics: list[str]
 ) -> dict[str, Any]:
     """Summarize the imported statistics, to spot gaps or bad values."""
-    stat_ids = {statistic_id(eic, q) for eic in eics for q in QUANTITIES}
+    stat_ids = {statistic_id(eic, q) for eic in eics for q in (*QUANTITIES, COST)}
     result = await get_instance(hass).async_add_executor_job(
         statistics_during_period,
         hass,

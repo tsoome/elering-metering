@@ -107,6 +107,9 @@ class MeteringData:
     eic: str
     intervals: list[AccountingInterval]
     error: str | None = None
+    # The readings the hourly intervals were summed from (quarter-hours or
+    # hours), limited to the same complete hours.
+    readings: list[AccountingInterval] = field(default_factory=list)
     # A few raw intervals as returned by the API, kept for diagnostics.
     raw_sample: list[dict[str, Any]] = field(default_factory=list)
 
@@ -369,7 +372,14 @@ class EleringClient:
             unique = {i.period_start: i for i in data.intervals}
             data.intervals = [unique[key] for key in sorted(unique)]
             if resolution is None:
-                data.intervals = _to_hourly(data.intervals)
+                readings = data.intervals
+                data.intervals = _to_hourly(readings)
+                hours = {i.period_start for i in data.intervals}
+                data.readings = [
+                    i
+                    for i in readings
+                    if i.has_values and i.period_start.replace(minute=0) in hours
+                ]
         return result
 
     async def _async_fetch_window(
