@@ -43,6 +43,30 @@
       "reauth_successful": "Re-authentication was successful."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Electricity costs",
+        "description": "Costs are calculated from the hourly or quarter-hourly Nord Pool price in Estonia plus the fees below. Enter fees without VAT. Changed fees apply to newly imported hours and the last 48 imported hours.",
+        "data": {
+          "track_costs": "Import electricity costs",
+          "margin": "Seller's margin",
+          "network_day": "Network fee, day rate",
+          "network_night": "Network fee, night rate",
+          "other_fees": "Other fees",
+          "monthly_fee": "Fixed monthly fee",
+          "vat": "VAT"
+        },
+        "data_description": {
+          "margin": "In cents per kWh: enter 0.005 €/kWh or 5 €/MWh as 0.5.",
+          "network_day": "Applies Monday to Friday 7:00–22:00, except public holidays.",
+          "network_night": "Applies at all other times. Enter the day rate here too if your network package has a single rate.",
+          "other_fees": "Other fees charged per kWh, such as the renewable energy fee and electricity excise.",
+          "monthly_fee": "In euros per month. Spread evenly over the hours of the month, for each electricity metering point."
+        }
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "latest_reading": {

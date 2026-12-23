@@ -43,6 +43,30 @@
       "reauth_successful": "Uuesti autentimine õnnestus."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Elektri maksumus",
+        "description": "Maksumus arvutatakse Nord Pooli Eesti hinnapiirkonna tunni- või veerandtunnihinnast, millele lisatakse allolevad tasud. Sisesta tasud käibemaksuta. Muudetud tasud kehtivad uutele ja viimasele 48 imporditud tunnile.",
+        "data": {
+          "track_costs": "Impordi elektri maksumus",
+          "margin": "Müüja marginaal",
+          "network_day": "Võrgutasu, päevane",
+          "network_night": "Võrgutasu, öine",
+          "other_fees": "Muud tasud",
+          "monthly_fee": "Kuutasu",
+          "vat": "Käibemaks"
+        },
+        "data_description": {
+          "margin": "Sentides kWh kohta: 0,005 €/kWh või 5 €/MWh on 0,5.",
+          "network_day": "Kehtib esmaspäevast reedeni 7.00–22.00, välja arvatud riigipühadel.",
+          "network_night": "Kehtib muul ajal. Ühe tariifiga võrgupaketi korral sisesta ka siia päevane tasu.",
+          "other_fees": "Muud kWh-põhised tasud, näiteks taastuvenergia tasu ja elektriaktsiis.",
+          "monthly_fee": "Eurodes kuus. Jaotatakse ühtlaselt kuu tundidele, iga elektri mõõtepunkti kohta."
+        }
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "latest_reading": {

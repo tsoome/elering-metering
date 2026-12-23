@@ -7,9 +7,16 @@ from datetime import timedelta
 import logging
 from typing import Any
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlowWithReload,
+)
+from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -30,8 +37,16 @@ from .const import (
     CONF_BACKFILL_DAYS,
     CONF_CLIENT_ID,
     CONF_CLIENT_SECRET,
+    CONF_MARGIN,
     CONF_METERING_POINTS,
+    CONF_MONTHLY_FEE,
+    CONF_NETWORK_DAY,
+    CONF_NETWORK_NIGHT,
+    CONF_OTHER_FEES,
+    CONF_TRACK_COSTS,
+    CONF_VAT,
     DEFAULT_BACKFILL_DAYS,
+    DEFAULT_VAT,
     DOMAIN,
     MAX_BACKFILL_DAYS,
 )
@@ -66,6 +81,28 @@ USER_SCHEMA = CREDENTIALS_SCHEMA.extend(
 )
 
 
+def _number(unit: str, minimum: float | None = None) -> NumberSelector:
+    config = NumberSelectorConfig(
+        step="any", mode=NumberSelectorMode.BOX, unit_of_measurement=unit
+    )
+    if minimum is not None:
+        config["min"] = minimum
+    return NumberSelector(config)
+
+
+OPTIONS_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(CONF_TRACK_COSTS, default=False): BooleanSelector(),
+        probatio.Required(CONF_MARGIN, default=0.0): _number("c/kWh"),
+        probatio.Required(CONF_NETWORK_DAY, default=0.0): _number("c/kWh", 0),
+        probatio.Required(CONF_NETWORK_NIGHT, default=0.0): _number("c/kWh", 0),
+        probatio.Required(CONF_OTHER_FEES, default=0.0): _number("c/kWh", 0),
+        probatio.Required(CONF_MONTHLY_FEE, default=0.0): _number("€", 0),
+        probatio.Required(CONF_VAT, default=DEFAULT_VAT): _number("%", 0),
+    }
+)
+
+
 def _commodity_label(commodity: str) -> str:
     return "natural gas" if commodity == COMMODITY_NATURAL_GAS else "electricity"
 
@@ -74,6 +111,12 @@ class EleringMeteringConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Elering metering."""
 
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> EleringOptionsFlow:
+        """Return the options flow."""
+        return EleringOptionsFlow()
 
     def __init__(self) -> None:
         """Initialize the flow."""
@@ -238,4 +281,21 @@ class EleringMeteringConfigFlow(ConfigFlow, domain=DOMAIN):
                 user_input or {CONF_CLIENT_ID: entry.data[CONF_CLIENT_ID]},
             ),
             errors=errors,
+        )
+
+
+class EleringOptionsFlow(OptionsFlowWithReload):
+    """Configure the cost statistics."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the fees that make up the electricity price."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(
+                OPTIONS_SCHEMA, self.config_entry.options
+            ),
         )
