@@ -55,11 +55,11 @@ async def _refresh(
 ) -> None:
     freezer.tick(delta)
     async_fire_time_changed(hass)
-    # Statistics lookups run in the recorder executor, which
-    # async_block_till_done does not wait for.
-    for _ in range(20):
-        await async_wait_recording_done(hass)
-        await hass.async_block_till_done()
+    # Scheduled refreshes run as background tasks, which async_block_till_done
+    # does not wait for by default. The next refresh is only scheduled once the
+    # current one is done, so it must finish before time moves on again.
+    await hass.async_block_till_done(wait_background_tasks=True)
+    await async_wait_recording_done(hass)
 
 
 async def test_setup_and_statistics(
